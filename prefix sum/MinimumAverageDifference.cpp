@@ -35,3 +35,33 @@ Constraints:
 
 1 <= nums.length <= 105
 0 <= nums[i] <= 105*/
+
+class Solution {
+public:
+    int minimumAverageDifference(vector<int>& nums) {
+        int n=nums.size();
+        vector<long long> prefix(n,0);
+        long long mini=LLONG_MAX;
+        prefix[0]=nums[0];
+        int ans=0;
+        for(int i=1;i<n;i++)
+        {
+            prefix[i]=prefix[i-1]+nums[i];
+        }
+        for(int i=0;i<n;i++)
+        {
+            long long left=i+1;
+            long long right=n-left;
+            long long rightsum=prefix[n-1]-prefix[i];
+            long long leftavg=prefix[i]/left;
+            long long rightavg=(right==0)?0:rightsum/right;
+            int avgdif=abs(leftavg-rightavg);
+            if(avgdif<mini)
+            {
+                mini=avgdif;
+                ans=i;
+            }
+        }
+        return ans;
+    }
+};
