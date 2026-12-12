@@ -45,3 +45,23 @@ Constraints:
 3 <= nums.length <= 105
 -105 <= nums[i] <= 105
 */
+
+class Solution {
+public:
+    long long maxProduct(vector<int>& nums) {
+        long long maxi1=LLONG_MIN,maxi2=LLONG_MIN;
+        for(int x:nums)
+        {
+            long long v=abs(x);
+            if(v>maxi1)
+            {
+                maxi2=maxi1;
+                maxi1=v;
+            }
+            else if(v>maxi2)
+                maxi2=v;
+        }
+        long long ans=maxi1*maxi2;
+        return ans*10e4;
+    }
+};
