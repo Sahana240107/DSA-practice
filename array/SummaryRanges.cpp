@@ -35,3 +35,36 @@ Constraints:
 All the values of nums are unique.
 nums is sorted in ascending order.
 */
+
+class Solution {
+public:
+    vector<string> summaryRanges(vector<int>& nums) {
+        vector<string> ans;
+        if(nums.size()==0)
+            return ans;
+        string st=to_string(nums[0]);
+        int left=nums[0];
+        int right=nums[0];
+        int n=nums.size();
+        for(int i=1;i<nums.size();i++)
+        {
+            if(nums[i]!=right+1)
+            {
+                if(left!=right)
+                    st+="->"+to_string(right);
+                ans.push_back(st);
+                left=nums[i];
+                right=nums[i];
+                st=to_string(left);
+            }
+            else
+            {
+                right=nums[i];
+            }
+        }
+        if(left!=right)
+            st+="->"+to_string(right);
+        ans.push_back(st);
+        return ans;
+    }
+};
