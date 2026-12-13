@@ -34,3 +34,14 @@ Constraints:
 1 <= s.length <= 100
 s consists only of lowercase English letters and digits.
 shift(s[i-1], s[i]) <= 'z' for all odd indices i.*/
+
+class Solution {
+public:
+    string replaceDigits(string s) {
+      for(int i=0;i<s.size();i+=2)
+      {
+        s[i+1]=s[i+1]+(s[i]-'0');
+      }  
+      return s;
+    }
+};
