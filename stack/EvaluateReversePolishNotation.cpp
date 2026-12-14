@@ -39,3 +39,40 @@ Constraints:
 
 1 <= tokens.length <= 104
 tokens[i] is either an operator: "+", "-", "*", or "/", or an integer in the range [-200, 200].*/
+
+class Solution {
+    bool isop(string t)
+    { 
+        if(t=="+" || t=="-" || t=="*" || t=="/")
+            return true;
+        return false;
+    }
+public:
+    int evalRPN(vector<string>& tokens) {
+        stack<int> st;
+        for(auto &t:tokens)
+        {
+            if(isop(t))
+            {
+                int b=st.top();
+                st.pop();
+                int a=st.top();
+                st.pop();
+                if(t=="+")
+                    st.push(a+b);
+                else if(t=="-")
+                    st.push(a-b);
+                else if(t=="*")
+                    st.push(a*b);
+                else
+                    st.push(a/b);
+            }
+            else
+            {
+                int x=stoi(t);
+                st.push(x);
+            }
+        }
+        return st.top();
+    }
+};
