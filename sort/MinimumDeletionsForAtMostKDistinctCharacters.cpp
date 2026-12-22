@@ -44,3 +44,27 @@ Constraints:
 1 <= s.length <= 16
 1 <= k <= 16
 s consists only of lowercase English letters.*/
+
+class Solution {
+public:
+    int minDeletion(string s, int k) {
+        vector<int> freq(26,0);
+        int chars=0;
+        for(char c:s)
+        {
+            if(freq[c-'a']==0)
+                chars++;
+            freq[c-'a']++;
+        }
+        sort(freq.begin(),freq.end());
+        int ans=0,i=0;
+        while(chars>k)
+        {
+            ans+=freq[i];
+            if(freq[i]>0)
+                chars--;
+            i++;
+        }
+        return ans;
+    }
+};
