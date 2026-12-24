@@ -27,3 +27,10 @@ Output: 1
 Constraints:
 
 0 <= n <= 109*/
+
+class Solution {
+public:
+    int bulbSwitch(int n) {
+        return sqrt(n);
+    }
+};
