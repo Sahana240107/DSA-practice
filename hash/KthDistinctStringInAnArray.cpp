@@ -34,3 +34,21 @@ Constraints:
 1 <= arr[i].length <= 5
 arr[i] consists of lowercase English letters.
 */
+
+class Solution {
+public:
+    string kthDistinct(vector<string>& arr, int k) {
+        unordered_map<string,int> mp;
+        for(string st:arr)
+            mp[st]++;
+        int count=1;
+        for(int i=0;i<arr.size();i++)
+        {
+            if(count==k && mp[arr[i]]==1)
+                return arr[i];
+            if(mp[arr[i]]==1)
+                count++;
+        }
+        return "";
+    }
+};
