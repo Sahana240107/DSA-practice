@@ -18,3 +18,25 @@ Constraints:
 
 1 <= s.length <= 500
 s consists of only lowercase English letters and digits.*/
+
+class Solution {
+public:
+    int secondHighest(string s) {
+        int maxi=-1,second=-1;
+        for(char c:s)
+        {
+            if(c>='0' && c<='9')
+            {
+                int num=c-'0';
+                if(num>maxi)
+                {
+                    second=maxi;
+                    maxi=num;
+                }
+                else if(num>second && num<maxi)
+                    second=num;
+            }
+        }
+        return second;
+    }
+};
